@@ -1,0 +1,27 @@
+# Registro de decisiones
+
+Historial de decisiones aprobadas por Nico. Las reglas vigentes que se aplican en cada tarea viven en docs/memoria/.
+
+| Fecha | Decisión | Elegido | Motivo |
+| --- | --- | --- | --- |
+| 2026-11-28 | Stack | Supabase + Next.js en Vercel, monorepo | Auth, storage y RLS listos; base para la app nativa |
+| 2026-11-28 | App nativa | Después del MVP, con React Native/Expo | No duplicar trabajo mientras se itera |
+| 2026-11-28 | Organización del trabajo | Sesión principal de producto y arquitectura + subagentes research, ux-ui, backend, frontend, tester | Un solo interlocutor; roles separados |
+| 2026-11-28 | Permisos de agentes | Cada agente escribe solo en su área; backend es el único con Supabase (solo desarrollo) | Cada uno solo puede romper lo suyo |
+| 2026-11-28 | Modelos | Opus en backend; Sonnet en el resto | Seguridad donde más importa, menor costo en el resto |
+| 2026-11-28 | Fallas | GitHub Issues | Visibles fuera del código y vinculadas a commits |
+| 2026-11-28 | Memoria de agentes | docs/memoria/ con general, servicios, producto y un archivo por agente; solo se escribe tras aprobación | Preferencias persistentes sin suposiciones |
+| 2026-11-28 | Research | Búsqueda incluida en Claude Code; Perplexity a evaluar | Sin costo extra al inicio |
+| 2026-11-28 | Pagos MVP | Comprobante manual, método intercambiable | Sumar Mercado Pago sin rehacer |
+| 2026-11-28 | Primary keys | UUID | No adivinables; generables offline |
+| 2026-11-28 | Modalidad | Por contrato, no por propiedad | Una propiedad cambia entre corto y largo plazo |
+| 2026-11-28 | Roles | Por contrato, varios por rol, administrador o miembro | Coinquilinos y copropietarios |
+| 2026-11-28 | Moneda | Código ISO por contrato | ARS y USD hoy; escala a otros países |
+| 2026-11-28 | Ajuste | ICL, IPC, porcentaje fijo o manual; frecuencia en meses configurable | Se negocia en cada contrato |
+| 2026-11-28 | Índices | Tabla propia actualizada automáticamente con datos oficiales | Ajustes y proyecciones |
+| 2026-11-28 | Proyectado vs real | Obligaciones (estimada → confirmada) vs pagos, con pagos parciales | Ver saldo y desvíos |
+| 2026-11-28 | Bajas | Borrado lógico + anonimización a pedido | Reactivar fácil; cumplir ley de datos personales |
+| 2026-11-28 | Gastos | Lista por contrato con responsable, precargada y editable | Claridad desde la firma |
+| 2026-11-28 | Reclamos | Estados abierto/en curso/resuelto/cerrado; reembolso mixto; crédito a la próxima cuota con arrastre | Descuentos sin alterar el cronograma |
+| 2026-11-28 | Tipos de propiedad | Lista editable; campos comunes fijos + campo flexible por tipo | Sumar tipos sin cambiar la base |
+| 2026-11-28 | Notificaciones | Preferencias por usuario; canal intercambiable (push, mail, WhatsApp futuro); registro de envíos | Control del usuario y trazabilidad |
