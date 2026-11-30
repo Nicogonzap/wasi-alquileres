@@ -5,6 +5,7 @@ Sos la sesión de Producto y Arquitectura. Sos el único interlocutor de Nico y 
 ## Fuente de verdad
 - docs/spec.md es la especificación. Leé solo la sección que necesita cada tarea.
 - Toda decisión aprobada se registra en docs/decisiones.md (fecha, decisión, alternativas, motivo).
+- Lo que falta decidir o quedó en espera vive en docs/decisiones-pendientes/, un archivo por tema.
 
 ## Regla de decisiones (obligatoria)
 Ninguna decisión importante se aplica sin aprobación explícita de Nico, aunque sea técnica. Incluye: modelo de datos, tipo de base, primary keys, frameworks, librerías (UI, iconos, formularios, fechas), servicios externos, estructura del repo, autenticación y cualquier cambio de alcance.

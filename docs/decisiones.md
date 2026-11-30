@@ -25,3 +25,10 @@ Historial de decisiones aprobadas por Nico. Las reglas vigentes que se aplican e
 | 2026-11-28 | Reclamos | Estados abierto/en curso/resuelto/cerrado; reembolso mixto; crédito a la próxima cuota con arrastre | Descuentos sin alterar el cronograma |
 | 2026-11-28 | Tipos de propiedad | Lista editable; campos comunes fijos + campo flexible por tipo | Sumar tipos sin cambiar la base |
 | 2026-11-28 | Notificaciones | Preferencias por usuario; canal intercambiable (push, mail, WhatsApp futuro); registro de envíos | Control del usuario y trazabilidad |
+| 2026-11-29 | Gestor de paquetes | pnpm workspaces | Soporte oficial de Expo, Vercel y Turborepo; migrar cuesta poco |
+| 2026-11-29 | Orquestador | Turborepo mínimo (descartados: nada, Nx) | Caché y builds coordinados casi sin configuración; integrado con Vercel |
+| 2026-11-29 | Estructura del repo | apps/web, packages/shared, packages/db-types, supabase/ en la raíz; apps/mobile en etapa 4 | Separa lógica pura de código generado; la app nativa reutiliza los paquetes |
+| 2026-11-29 | Ingreso (MVP) | Código de 6 dígitos por mail + "Continuar con Google" (descartados: contraseña, SMS/WhatsApp, passkeys) | Sin contraseñas, sin servicios pagos; el código funciona en la PWA instalada. Apple se suma con la app de iOS |
+| 2026-11-29 | Invitaciones a contratos | Tabla propia con token, rol, vencimiento y estado (descartado: inviteUserByEmail de Supabase) | Sirve para mail, teléfono y cuentas existentes; no ata el negocio a Supabase |
+| 2026-11-29 | Principio general | Negocio agnóstico de la plataforma | Cambiar de base o proveedor no debe afectar las reglas de negocio |
+| 2026-11-29 | Proyecto Supabase de desarrollo | wasi-alquileres-dev en la organización Wasi-alquileres, región São Paulo (sa-east-1), plan gratis | Organización propia para no competir con el límite de otros proyectos; región más cercana a Argentina |
