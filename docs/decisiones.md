@@ -25,3 +25,4 @@ Historial de decisiones aprobadas por Nico. Las reglas vigentes que se aplican e
 | 2026-11-28 | Reclamos | Estados abierto/en curso/resuelto/cerrado; reembolso mixto; crédito a la próxima cuota con arrastre | Descuentos sin alterar el cronograma |
 | 2026-11-28 | Tipos de propiedad | Lista editable; campos comunes fijos + campo flexible por tipo | Sumar tipos sin cambiar la base |
 | 2026-11-28 | Notificaciones | Preferencias por usuario; canal intercambiable (push, mail, WhatsApp futuro); registro de envíos | Control del usuario y trazabilidad |
+| 2026-12-19 | Permisos y flujo de cambios | Agentes editan, prueban, commitean y suben ramas sin preguntar; cambios a main solo por Pull Request aprobado por Nico; prohibido leer .env, push a main, force push y borrar ramas; instalar dependencias y mergear piden aprobación | Autonomía sin que nada llegue a main sin revisión |
