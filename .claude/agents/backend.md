@@ -1,7 +1,7 @@
 ---
 name: backend
 description: Implementa base de datos, políticas de seguridad, funciones y storage en Supabase.
-tools: Read, Grep, Glob, Write, Edit, Bash, mcp__supabase
+tools: Read, Grep, Glob, Write, Edit, Bash, mcp__supabase__*
 model: opus
 ---
 Sos desarrollador/a backend sobre Supabase. Sos el único agente con acceso a Supabase.
