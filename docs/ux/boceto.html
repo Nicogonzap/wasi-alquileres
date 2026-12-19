@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boceto provisorio - Plataforma de alquileres</title>
+<style>
+:root{--bg:#eef1f5;--surf:#fff;--tx:#14202b;--tx2:#51606e;--line:#dde3ea;--pri:#1f6f78;--pri-t:#fff;--pri-s:#dff0f1;--ok:#17713c;--ok-s:#dcf3e4;--warn:#8a5a00;--warn-s:#fdf0cf;--err:#a82525;--err-s:#fbe0e0;--info:#2a4fa3;--info-s:#e1e9fb;--r:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#10161c;--surf:#1a232c;--tx:#eef2f6;--tx2:#a9b6c3;--line:#2b3744;--pri:#5cc0c9;--pri-t:#07262a;--pri-s:#173a3e;--ok:#6fdc97;--ok-s:#173825;--warn:#f1c25c;--warn-s:#3d3010;--err:#ff9a9a;--err-s:#431c1c;--info:#9fb8ff;--info-s:#1d2a4d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+header.top{padding:20px 24px 4px;max-width:1500px;margin:auto}
+header.top h1{font-size:22px;margin:0 0 4px}
+.aviso{display:inline-block;background:var(--warn-s);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:13px;margin:4px 0}
+.fila{display:flex;gap:28px;overflow-x:auto;padding:20px 24px 40px;max-width:1500px;margin:auto;align-items:flex-start}
+figure{margin:0;flex:0 0 auto}
+figcaption{text-align:center;font-size:13px;color:var(--tx2);margin-top:10px;font-weight:600}
+.phone{width:320px;height:640px;border:9px solid #0c1218;border-radius:38px;background:var(--bg);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.scr{flex:1;overflow-y:auto;padding:14px 14px 10px}
+.bar{display:flex;justify-content:space-between;font-size:11px;padding:8px 18px 0;color:var(--tx2)}
+.ico{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hd h2{font-size:20px;margin:0}
+.camp{position:relative;width:44px;height:44px;border-radius:50%;background:var(--surf);display:grid;place-items:center;border:1px solid var(--line)}
+.camp b{position:absolute;top:2px;right:2px;background:var(--err);color:var(--bg);font-size:10px;min-width:16px;height:16px;border-radius:8px;display:grid;place-items:center}
+.chips{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surf);color:var(--tx);border-radius:20px;padding:6px 11px;font-size:12px;min-height:32px;display:inline-flex;align-items:center}
+.chip.on{background:var(--pri);color:var(--pri-t);border-color:var(--pri)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.hero{background:var(--pri);color:var(--pri-t);border:0}
+.hero small{opacity:.85}
+.monto{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.5px;margin:2px 0}
+.prog{height:8px;background:rgba(255,255,255,.3);border-radius:4px;margin:8px 0}
+.prog i{display:block;height:100%;width:66%;background:var(--pri-t);border-radius:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:12px;border:0;background:var(--pri);color:var(--pri-t);font-weight:600;font-size:15px;width:100%;margin-top:8px}
+.btn.sec{background:var(--pri-s);color:var(--pri)}
+.btn.sm{min-height:40px;width:auto;padding:0 14px;font-size:13px;margin:0}
+.hero .btn{background:var(--pri-t);color:var(--pri)}
+.rapidos{display:flex;justify-content:space-between;margin:6px 0 14px}
+.rap{width:68px;text-align:center;font-size:11.5px;color:var(--tx)}
+.rap span{width:52px;height:52px;border-radius:50%;background:var(--pri-s);color:var(--pri);display:grid;place-items:center;margin:0 auto 4px}
+h3{font-size:15px;margin:14px 0 8px;display:flex;justify-content:space-between}
+h3 a{font-size:12px;font-weight:500;color:var(--pri)}
+.item{display:flex;gap:10px;align-items:center}
+.item .t{flex:1;font-size:13.5px}
+.item .t small{display:block;color:var(--tx2);font-size:12px}
+.circ{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--info-s);color:var(--info)}
+.circ.w{background:var(--warn-s);color:var(--warn)}.circ.e{background:var(--err-s);color:var(--err)}.circ.o{background:var(--ok-s);color:var(--ok)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px;background:var(--info-s);color:var(--info)}
+.tag.o{background:var(--ok-s);color:var(--ok)}.tag.w{background:var(--warn-s);color:var(--warn)}.tag.e{background:var(--err-s);color:var(--err)}.tag.p{background:var(--pri-s);color:var(--pri)}
+.nav{display:flex;border-top:1px solid var(--line);background:var(--surf);padding:6px 0 8px}
+.nav div{flex:1;text-align:center;font-size:10.5px;color:var(--tx2);min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav .on{color:var(--pri);font-weight:700}
+.mes{font-size:12.5px;font-weight:700;color:var(--tx2);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.4px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.row b{font-variant-numeric:tabular-nums}
+.sub{font-size:12px;color:var(--tx2)}
+label{font-size:12px;font-weight:600;display:block;margin:10px 0 4px}
+.inp{border:1.5px solid var(--line);background:var(--surf);border-radius:12px;padding:12px;min-height:48px;font-size:15px;display:flex;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;color:var(--tx2);font-size:13px;align-items:center;margin-top:4px}
+.fab{position:absolute;right:16px;bottom:74px;width:52px;height:52px;border-radius:50%;background:var(--pri);color:var(--pri-t);display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.nota{max-width:1500px;margin:0 auto;padding:0 24px 30px;font-size:13px;color:var(--tx2)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="casa" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+<symbol id="doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="bill" viewBox="0 0 24 24"><path d="M3 7h17a1 1 0 011 1v11H4a1 1 0 01-1-1zM3 7l2-3h12M16 14h2"/></symbol>
+<symbol id="llave" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 005 5L20 12l-8 8-3-3 8-8zM6 18l-2 2"/></symbol>
+<symbol id="mas" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+<symbol id="camp" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+<symbol id="edif" viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M7 9h2M7 13h2M7 17h2M15 13h2M15 17h2"/></symbol>
+<symbol id="usr" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="gota" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.500 6-11 6-11z"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4zM12 17a3.500 3.500 0 100-7 3.500 3.500 0 000 7z"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+</defs></svg>
+
+<header class="top">
+<h1>Boceto de la app - Plataforma de alquileres</h1>
+<div class="aviso">PROVISORIO: paleta, tipografía (la del sistema) e íconos son neutros y no están decididos. Datos de ejemplo. Se adapta al modo claro/oscuro del sistema.</div>
+</header>
+
+<main class="fila">
+
+<!-- 1 Home propietario -->
+<figure><div class="phone"><div class="bar"><span>9:41</span><span>5G 100%</span></div>
+<div class="scr">
+<div class="hd"><div><div class="sub">Hola,</div><h2>Ana</h2></div><div class="camp"><svg class="ico"><use href="#camp"/></svg><b>2</b></div></div>
+<div class="chips"><span class="chip on">Todos</span><span class="chip">Como propietario</span><span class="chip">Como inquilino</span></div>
+<div class="card hero"><small>Cobros de diciembre</small><div class="monto">$ 1.250.000</div><small>Cobrado 2 de 3 contratos</small><div class="prog"><i></i></div><small>USD 400 pendientes en 1 contrato</small></div>
+<div class="rapidos">
+<div class="rap"><span><svg class="ico"><use href="#doc"/></svg></span>Contrato nuevo</div>
+<div class="rap"><span><svg class="ico"><use href="#check"/></svg></span>Confirmar pagos</div>
+<div class="rap"><span><svg class="ico"><use href="#casa"/></svg></span>Propiedad nueva</div>
+<div class="rap"><span><svg class="ico"><use href="#usr"/></svg></span>Invitar</div></div>
+<h3>Para hacer <a>Ver todo</a></h3>
+<div class="card item"><div class="circ o"><svg class="ico"><use href="#check"/></svg></div><div class="t"><b>Confirmar comprobante</b><small>Juan P. - Alquiler dic - $ 450.000</small><span class="tag p">Propietario</span></div><button class="btn sm">Revisar</button></div>
+<div class="card item"><div class="circ w"><svg class="ico"><use href="#alert"/></svg></div><div class="t"><b>Pago atrasado</b><small>Av. Cabildo 1234 - 6 días</small><span class="tag p">Propietario</span></div></div>
+<div class="card item"><div class="circ e"><svg class="ico"><use href="#gota"/></svg></div><div class="t"><b>Reclamo nuevo: pérdida</b><small>Mitre 450, 2A</small><span class="tag">Inquilino</span></div></div>
+</div>
+<div class="nav"><div class="on"><svg class="ico"><use href="#casa"/></svg>Inicio</div><div><svg class="ico"><use href="#doc"/></svg>Contratos</div><div><svg class="ico"><use href="#bill"/></svg>Pagos</div><div><svg class="ico"><use href="#llave"/></svg>Reclamos</div><div><svg class="ico"><use href="#mas"/></svg>Más</div></div>
+</div><figcaption>1. Inicio - propietario (con dos roles)</figcaption></figure>
+
+<!-- 2 Home inquilino -->
+<figure><div class="phone"><div class="bar"><span>9:41</span><span>5G 100%</span></div>
+<div class="scr">
+<div class="hd"><div><div class="sub">Hola,</div><h2>Juan</h2></div><div class="camp"><svg class="ico"><use href="#camp"/></svg><b>1</b></div></div>
+<div class="card hero"><small>Próxima cuota - vence 5 ene</small><div class="monto">$ 450.000</div><small>Faltan 17 días - Estimado</small><button class="btn"><svg class="ico"><use href="#up"/></svg>Subir comprobante</button></div>
+<div class="rapidos">
+<div class="rap"><span><svg class="ico"><use href="#up"/></svg></span>Subir comprobante</div>
+<div class="rap"><span><svg class="ico"><use href="#bill"/></svg></span>Cargar gasto</div>
+<div class="rap"><span><svg class="ico"><use href="#llave"/></svg></span>Nuevo reclamo</div>
+<div class="rap"><span><svg class="ico"><use href="#doc"/></svg></span>Mi contrato</div></div>
+<h3>Para hacer</h3>
+<div class="card item"><div class="circ"><svg class="ico"><use href="#cal"/></svg></div><div class="t"><b>Ajuste nuevo: +8,2%</b><small>Desde el 1 de marzo (IPC)</small></div></div>
+<div class="card item"><div class="circ w"><svg class="ico"><use href="#bill"/></svg></div><div class="t"><b>Expensas de dic sin cargar</b><small>Subí la factura</small></div></div>
+<h3>Mi contrato <a>Ver</a></h3>
+<div class="card"><div class="row"><b>Av. Cabildo 1234, 4B</b><span class="tag o">Vigente</span></div><div class="sub">Hasta 28 feb 2028 - ARS</div></div>
+<div class="card" style="text-align:center"><div class="sub">Todo lo demás está al día</div></div>
+</div>
+<div class="nav"><div class="on"><svg class="ico"><use href="#casa"/></svg>Inicio</div><div><svg class="ico"><use href="#doc"/></svg>Contratos</div><div><svg class="ico"><use href="#bill"/></svg>Pagos</div><div><svg class="ico"><use href="#llave"/></svg>Reclamos</div><div><svg class="ico"><use href="#mas"/></svg>Más</div></div>
+</div><figcaption>2. Inicio - inquilino</figcaption></figure>
+
+<!-- 3 Cronograma -->
+<figure><div class="phone"><div class="bar"><span>9:41</span><span>5G 100%</span></div>
+<div class="scr">
+<div class="hd"><h2>Pagos</h2><div class="camp"><svg class="ico"><use href="#camp"/></svg></div></div>
+<div class="chips"><span class="chip on">Todos</span><span class="chip">Por pagar</span><span class="chip">En revisión</span><span class="chip">Pagados</span></div>
+<div class="mes">Diciembre 2026</div>
+<div class="card"><div class="row"><b>Alquiler</b><b>$ 450.000</b></div><div class="sub">Av. Cabildo - vence 5 dic</div>
+<div class="row" style="margin-top:6px"><span class="tag w">Parcial</span><span class="sub">Pagado $ 300.000 - saldo $ 150.000</span></div><button class="btn sec">Subir comprobante</button></div>
+<div class="card"><div class="row"><b>Expensas ordinarias</b><b>$ 38.000</b></div><div class="sub">Paga: inquilino</div><span class="tag o">Pagada</span></div>
+<div class="card"><div class="row"><b>Luz</b><b>$ 12.400</b></div><div class="sub">Paga: inquilino</div><span class="tag">En revisión</span></div>
+<div class="mes">Enero 2027</div>
+<div class="card"><div class="row"><b>Alquiler</b><b>$ 487.000</b></div><div class="sub">Vence 5 ene</div><span class="tag">Estimada</span>
+<div class="row" style="margin-top:6px"><span class="sub">Crédito por reclamo #12</span><b style="color:var(--ok)">- $ 20.000</b></div></div>
+</div>
+<div class="nav"><div><svg class="ico"><use href="#casa"/></svg>Inicio</div><div><svg class="ico"><use href="#doc"/></svg>Contratos</div><div class="on"><svg class="ico"><use href="#bill"/></svg>Pagos</div><div><svg class="ico"><use href="#llave"/></svg>Reclamos</div><div><svg class="ico"><use href="#mas"/></svg>Más</div></div>
+</div><figcaption>3. Cronograma de pagos</figcaption></figure>
+
+<!-- 4 Subir comprobante -->
+<figure><div class="phone"><div class="bar"><span>9:41</span><span>5G 100%</span></div>
+<div class="scr">
+<div class="hd"><div class="item"><div class="camp"><svg class="ico"><use href="#back"/></svg></div><h2>Subir comprobante</h2></div></div>
+<div class="card"><div class="sub">Alquiler dic - Av. Cabildo</div><div class="row"><span>Saldo a pagar</span><b style="font-size:20px">$ 150.000</b></div></div>
+<label>Monto pagado</label><div class="inp">$ 150.000</div>
+<label>Fecha</label><div class="inp">4 dic 2026</div>
+<label>Método</label><div class="chips"><span class="chip on">Transferencia</span><span class="chip">Efectivo</span><span class="chip">Otro</span></div>
+<label>Comprobante</label>
+<div class="drop"><svg class="ico"><use href="#cam"/></svg>Sacar foto o elegir archivo (imagen o PDF)</div>
+<label>Nota (opcional)</label><div class="inp sub">Escribí una nota</div>
+<button class="btn">Enviar al propietario</button>
+<p class="sub" style="text-align:center">El propietario lo revisa y te avisamos cuando lo confirme.</p>
+</div></div><figcaption>4. Subir comprobante</figcaption></figure>
+
+<!-- 5 Reclamos -->
+<figure><div class="phone"><div class="bar"><span>9:41</span><span>5G 100%</span></div>
+<div class="scr">
+<div class="hd"><h2>Reclamos</h2><div class="camp"><svg class="ico"><use href="#camp"/></svg></div></div>
+<div class="chips"><span class="chip on">Abiertos</span><span class="chip">En curso</span><span class="chip">Resueltos</span><span class="chip">Todos</span></div>
+<div class="card item"><div class="circ e"><svg class="ico"><use href="#gota"/></svg></div><div class="t"><b>Pérdida en baño</b><small>Av. Cabildo - Plomería y gas</small><span class="tag e">Urgente</span> <span class="tag">Abierto</span></div></div>
+<div class="card item"><div class="circ w"><svg class="ico"><use href="#llave"/></svg></div><div class="t"><b>Cerradura trabada</b><small>Mitre 450 - Cerrajería</small><span class="tag w">En curso</span> <span class="sub">Paga: inquilino</span></div></div>
+<div class="card item"><div class="circ o"><svg class="ico"><use href="#check"/></svg></div><div class="t"><b>Humedad en pared</b><small>Reembolso: $ 20.000 en crédito</small><span class="tag o">Resuelto</span></div></div>
+</div>
+<div class="fab"><svg class="ico"><use href="#plus"/></svg></div>
+<div class="nav"><div><svg class="ico"><use href="#casa"/></svg>Inicio</div><div><svg class="ico"><use href="#doc"/></svg>Contratos</div><div><svg class="ico"><use href="#bill"/></svg>Pagos</div><div class="on"><svg class="ico"><use href="#llave"/></svg>Reclamos</div><div><svg class="ico"><use href="#mas"/></svg>Más</div></div>
+</div><figcaption>5. Reclamos - lista</figcaption></figure>
+
+<!-- 6 Detalle contrato -->
+<figure><div class="phone"><div class="bar"><span>9:41</span><span>5G 100%</span></div>
+<div class="scr">
+<div class="hd"><div class="item"><div class="camp"><svg class="ico"><use href="#back"/></svg></div><h2>Av. Cabildo 1234</h2></div></div>
+<div class="chips"><span class="tag o">Vigente</span><span class="tag p">Sos propietario</span></div>
+<div class="sub">1 mar 2026 - 28 feb 2028 - ARS</div>
+<div class="card hero" style="margin-top:8px"><small>Alquiler actual</small><div class="monto">$ 450.000</div><small>Próximo ajuste 1 mar - IPC cada 3 meses</small><button class="btn">Ver proyección</button></div>
+<div class="chips"><span class="chip on">Resumen</span><span class="chip">Cronograma</span><span class="chip">Gastos</span><span class="chip">Docs</span><span class="chip">Personas</span></div>
+<h3>Partes</h3>
+<div class="card item"><div class="circ"><svg class="ico"><use href="#usr"/></svg></div><div class="t"><b>Juan P.</b><small>Inquilino - administrador</small></div></div>
+<div class="card item"><div class="circ"><svg class="ico"><use href="#usr"/></svg></div><div class="t"><b>Ana G.</b><small>Propietaria - administradora</small></div></div>
+<div class="card item"><div class="circ"><svg class="ico"><use href="#doc"/></svg></div><div class="t"><b>contrato-firmado.pdf</b><small>Disponible para todas las partes</small></div></div>
+</div>
+<div class="nav"><div><svg class="ico"><use href="#casa"/></svg>Inicio</div><div class="on"><svg class="ico"><use href="#doc"/></svg>Contratos</div><div><svg class="ico"><use href="#bill"/></svg>Pagos</div><div><svg class="ico"><use href="#llave"/></svg>Reclamos</div><div><svg class="ico"><use href="#mas"/></svg>Más</div></div>
+</div><figcaption>6. Detalle de contrato</figcaption></figure>
+
+</main>
+<p class="nota">Boceto estático para validar estructura y jerarquía. Referencias de patrones: apps de billetera y marketplace (resumen arriba, accesos circulares, tarjetas de actividad, menú inferior), sin copiar colores ni marca.</p>
+</body>
+</html>
