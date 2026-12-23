@@ -12,19 +12,38 @@ Referencia de patrones (no de marca): Mercado Pago / Mercado Libre. Colores y ti
 - Gestor (organización): el selector de contexto permite elegir "Yo" u "Organización X". Dentro de la organización ve las propiedades y contratos de todos los dueños que administra, con el nombre del propietario en cada tarjeta. Los permisos (administrador/miembro) controlan botones: invitar, sacar, editar condiciones.
 - Los botones de acción dependen del rol en ese contrato: el propietario ve "Confirmar pago"; el inquilino ve "Subir comprobante".
 
-## 2. Menú inferior (5 ítems, siempre visibles)
-| Ítem | Contenido | Ícono (línea) |
-| --- | --- | --- |
-| Inicio | Resumen y pendientes | casa |
-| Contratos | Lista de contratos, detalle, cronograma, gastos | documento |
-| Pagos | Cronograma unificado y comprobantes (todos los contratos) | billetera |
-| Reclamos | Lista y alta | herramienta/llave |
-| Más | Propiedades, organizaciones, notificaciones, perfil, ayuda | tres puntos / menú |
+## 2. Menú inferior (5 ítems) - v0.2, reemplaza al de v0.1
+Estructura tomada de Mercado Pago: 2 ítems, botón central destacado, 2 ítems. El menú se arma según los datos del usuario (el rol sigue siendo por contrato; esto solo decide qué secciones existen).
 
-- Campana de notificaciones arriba a la derecha en todas las pantallas raíz, con contador.
-- Botón flotante "+" en Contratos, Reclamos y Propiedades (acción principal de cada lista). En Inicio, los accesos rápidos cumplen esa función.
-- Propiedades vive en Más (un inquilino rara vez la usa). Si el usuario es propietario sin contratos aún, Inicio ofrece "Cargar tu primera propiedad".
+| Posición | Con propiedades | Sin propiedades | Ícono |
+| --- | --- | --- | --- |
+| 1 | Inicio | Inicio | casa |
+| 2 | **Propiedades** (visión propietario: cobros, mis propiedades, confirmar pagos) | **Alquileres** | edificio / documento |
+| 3 (central) | **Pagar** | **Pagar** | billetera |
+| 4 | **Alquileres** (visión inquilino: contrato, proyección, gastos) | **Cuentas** (expensas, servicios, gastos) | documento / recibo |
+| 5 | Más | Más | menú |
+
+Nombres propuestos (alternativas entre paréntesis, a decidir por Nico):
+- Propietario: "Propiedades" (alt.: "Mis propiedades", "Cobros"). Es un sustantivo corto, cabe en la barra y no suena a rol.
+- Inquilino: "Alquileres" (alt.: "Mi alquiler", "Contratos"). "Contratos" suena legal y no cubre proyección ni gastos.
+- Cuarto lugar sin propiedades: "Cuentas" (alt.: "Gastos"). Con propiedades, Cuentas pasa a ser pestaña dentro de Alquileres y atajo del botón Pagar.
+- Contrato, Proyección y Gastos son pestañas dentro de Alquileres, no ítems de barra.
+- Si el usuario es solo propietario (sin alquileres propios), el botón central pasa a "Cobros" (confirmar comprobantes). Pendiente de validar.
+
+Botón central: "Pagar" (no "Subir comprobante"). Es la acción más frecuente y urgente del inquilino. Abre una hoja inferior con: Pagar alquiler, Pagar expensas o servicios, Subir comprobante, Cargar gasto. "Subir comprobante" queda también como botón en la tarjeta del Inicio. Hasta la Etapa 2 (cobros con Mercado Pago), "Pagar" lleva a datos de transferencia + subir comprobante.
+
+- Campana y búsqueda arriba a la derecha del saludo en pantallas raíz, con contador en la campana.
 - Etiquetas siempre con texto debajo del ícono (accesibilidad). Área táctil mínima 48x48 px.
+- Reclamos deja de ser ítem de barra: se llega desde banner "Cargá un reclamo", desde Alquileres y desde Más.
+- Si el usuario es propietario sin propiedades aún, Inicio muestra la píldora "¿Tenés una propiedad? Cargala acá".
+
+## 2b. Inicio (estructura estilo Mercado Pago)
+1. Saludo con avatar (iniciales) + búsqueda + campana con badge.
+2. Tarjeta principal con pestañas "Por pagar / Por cobrar / Dólares" (solo aparecen las que aplican), monto grande con ojo para ocultar, texto de vencimiento y 3 botones grandes: Pagar, Comprobante, Contrato.
+3. Píldora flexible: un solo aviso variable (ajuste próximo, comprobante por confirmar, invitación, completar datos).
+4. "Accesos rápidos" (carrusel de banners, lugar del carrusel "Beneficios" de MP): Pagá tu alquiler, Pagá expensas y servicios, Cargá un reclamo. Sin publicidad ni beneficios.
+5. Al scrollear: tarjetas de resumen lado a lado, proyección, "Últimas actividades" con "Ver todas".
+6. Aviso a pantalla completa (interstitial): se muestra al abrir la app cuando se acerca el vencimiento (ej. 15 días antes; el plazo es configurable). Título del aviso, ilustración, X para cerrar, un botón principal ("Pagar $ 487.000") y puntos de paginación si hay más de un aviso. Una vez cerrado no vuelve a salir ese día. Funcionalidad diseñada; su activación se decide más adelante.
 
 ## 3. Qué ve cada rol (en cada contrato)
 | Elemento | Propietario | Inquilino | Gestor (org) |
@@ -108,7 +127,7 @@ Campana -> bandeja -> tocar lleva al objeto. Más > Notificaciones > Preferencia
 Contrato > Personas (o organización > Miembros) -> Invitar -> mail o teléfono, rol (propietario/inquilino), permiso (administrador/miembro) -> enviar enlace. El invitado ve [Aceptar invitación]; si no tiene cuenta, se registra. El administrador puede reenviar, cancelar o sacar.
 
 ## 6. Escritorio (adaptación)
-- Barra lateral izquierda con los mismos 5 ítems + Más expandido; campana arriba a la derecha.
+- Barra lateral izquierda con los mismos ítems (según tenga o no propiedades) + Más expandido; "Pagar" como botón destacado arriba; campana arriba a la derecha.
 - Contenido en columnas: lista a la izquierda y detalle a la derecha (maestro-detalle) en Contratos, Pagos y Reclamos.
 - Bottom sheets pasan a diálogos centrados; el ancho máximo de lectura es ~720 px.
 - Inicio: tarjeta resumen y accesos arriba, "Para hacer" y "Actividad" en dos columnas.

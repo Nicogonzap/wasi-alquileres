@@ -1,7 +1,8 @@
 # Wireframes descritos (mobile, 360 px de ancho) - borrador v0.1
 
 Convenciones: `[ ]` botón o campo, `( )` chip, `<icono>` ícono de línea, `---` separador. Márgenes laterales 16 px, espaciado base 8 px, tarjetas con radio 16 px. Ancho mínimo de toque 48 px. Los colores son provisorios (ver propuestas).
-Barra inferior en todas las pantallas raíz: Inicio | Contratos | Pagos | Reclamos | Más.
+Barra inferior en todas las pantallas raíz (v0.2, ver mapa-app.md sección 2): con propiedades Inicio | Propiedades | (Pagar) | Alquileres | Más; sin propiedades Inicio | Alquileres | (Pagar) | Cuentas | Más. Contratos, Pagos y Reclamos pasan a ser pestañas o accesos dentro de Alquileres/Propiedades.
+Los wireframes 1 y 2 (Inicio) quedaron superados por el boceto visual docs/ux/boceto.html y la sección 2b de mapa-app.md: tarjeta con pestañas y monto grande, 3 botones, píldora, banners de accesos rápidos y "Últimas actividades". Las demás pantallas siguen vigentes en contenido.
 
 ## 1. Inicio - propietario (también gestor con selector de contexto)
 ```
