@@ -12,6 +12,9 @@ Nunca guardar claves ni contraseñas acá: van en variables de entorno.
 | Repositorio | GitHub (monorepo) | Aprobado | 2026-11-28 |
 | Gestor de paquetes del monorepo | pnpm workspaces | Aprobado | 2026-11-29 |
 | Orquestador del monorepo | Turborepo | Aprobado | 2026-11-29 |
+| Runtime | Node 24 LTS | Aprobado | 2026-11-29 |
+| CLI de base de datos | Supabase CLI (dependencia del repo, sin Docker) | Aprobado | 2026-11-29 |
+| Cliente de Supabase en la web | @supabase/supabase-js + @supabase/ssr | Aprobado | 2026-11-29 |
 | Ingreso de usuarios | Supabase Auth: código por mail + Google | Aprobado | 2026-11-29 |
 | Seguimiento de fallas | GitHub Issues | Aprobado | 2026-11-28 |
 | Desarrollo | Claude Code con subagentes | Aprobado | 2026-11-28 |
@@ -19,7 +22,7 @@ Nunca guardar claves ni contraseñas acá: van en variables de entorno.
 | Búsqueda avanzada (research) | Perplexity vía MCP | A evaluar si la incluida no alcanza | |
 | Notificaciones push | Push de la web app | Aprobado | 2026-11-28 |
 | Envío de mails (SMTP propio) | — | En espera: docs/decisiones-pendientes/ | |
-| Librería de componentes UI | — | A decidir | |
+| Librería de componentes UI (y sistema de estilos) | — | A decidir; el esqueleto va sin estilos | |
 | Librería de iconos | — | A decidir | |
 | Plataforma de diseño | — | A decidir | |
 | Herramientas de testing | — | A decidir | |

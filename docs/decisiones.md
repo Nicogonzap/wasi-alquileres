@@ -32,3 +32,8 @@ Historial de decisiones aprobadas por Nico. Las reglas vigentes que se aplican e
 | 2026-11-29 | Invitaciones a contratos | Tabla propia con token, rol, vencimiento y estado (descartado: inviteUserByEmail de Supabase) | Sirve para mail, teléfono y cuentas existentes; no ata el negocio a Supabase |
 | 2026-11-29 | Principio general | Negocio agnóstico de la plataforma | Cambiar de base o proveedor no debe afectar las reglas de negocio |
 | 2026-11-29 | Proyecto Supabase de desarrollo | wasi-alquileres-dev en la organización Wasi-alquileres, región São Paulo (sa-east-1), plan gratis | Organización propia para no competir con el límite de otros proyectos; región más cercana a Argentina |
+| 2026-11-29 | Versión de Node | Node 24 LTS, fijada en .nvmrc y engines (descartado: Node 22) | LTS activa hasta 2028; default de Vercel |
+| 2026-11-29 | Base en desarrollo | Proyecto remoto wasi-alquileres-dev + CLI de Supabase como dependencia; migraciones en supabase/migrations (descartado: Docker local) | Sin instalar Docker; pasar a local después no obliga a rehacer nada |
+| 2026-11-29 | Conexión web ↔ Supabase | @supabase/supabase-js + @supabase/ssr, aislados en un módulo de acceso a datos (descartado: ORM Drizzle) | Oficiales, respetan RLS; el negocio no depende de ellas |
+| 2026-11-29 | Estilos en el esqueleto | Sin sistema de estilos hasta decidir la librería UI (descartado: Tailwind ya) | No adelantar la decisión de UI |
+| 2026-11-29 | Acceso de backend a Supabase | Conector de claude.ai de Nico como acceso temporal; luego MCP del proyecto limitado a wasi-alquileres-dev (descartado: esperar a la PC; conector definitivo) | Avanzar sin la PC; el conector ve todos los proyectos, se quita antes de crear producción |

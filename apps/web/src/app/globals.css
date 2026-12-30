@@ -1,0 +1,5 @@
+/* Sin sistema de estilos hasta decidir la librería UI (ver docs/decisiones.md). */
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
