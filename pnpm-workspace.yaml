@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# pnpm no corre scripts de instalación salvo los listados acá.
+allowBuilds:
+  supabase: true
+  sharp: false
+  unrs-resolver: false
