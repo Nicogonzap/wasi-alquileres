@@ -1,64 +1,46 @@
-# Wireframes descritos (mobile, 360 px de ancho) - borrador v0.1
+# Wireframes descritos (mobile, 360 px de ancho) - borrador v0.3
 
 Convenciones: `[ ]` botón o campo, `( )` chip, `<icono>` ícono de línea, `---` separador. Márgenes laterales 16 px, espaciado base 8 px, tarjetas con radio 16 px. Ancho mínimo de toque 48 px. Los colores son provisorios (ver propuestas).
-Barra inferior en todas las pantallas raíz (v0.2, ver mapa-app.md sección 2): con propiedades Inicio | Propiedades | (Pagar) | Alquileres | Más; sin propiedades Inicio | Alquileres | (Pagar) | Cuentas | Más. Contratos, Pagos y Reclamos pasan a ser pestañas o accesos dentro de Alquileres/Propiedades.
-Los wireframes 1 y 2 (Inicio) quedaron superados por el boceto visual docs/ux/boceto.html y la sección 2b de mapa-app.md: tarjeta con pestañas y monto grande, 3 botones, píldora, banners de accesos rápidos y "Últimas actividades". Las demás pantallas siguen vigentes en contenido.
+Barra inferior en todas las pantallas raíz, igual para todos (ver mapa-app.md sección 2): Contratos | Reclamos | (Propiedades) | Pagos | Más. Solo íconos, con nombre accesible.
+La pantalla de inicio es Propiedades (wireframes 1 y 2; ver boceto.html y mapa-app.md sección 2b).
 
-## 1. Inicio - propietario (también gestor con selector de contexto)
+## 1. Propiedades (inicio) - propietario e inquilino
 ```
 +--------------------------------------+
-| Hola, Ana            <campana 2>     |
-| (Todos)(Como propietario)(Como inq.) |   <- chips solo si hay más de un contexto
-|                                      |
+| (NG) Hola, Nico    <buscar><campana 3>|
+| Estado de propiedades                |
+| Por pagar | Por cobrar | Dólares     |
 | +----------------------------------+ |
-| | Cobros de diciembre              | |
-| | $ 1.250.000        ver detalle > | |
-| | Cobrado 2 de 3  [=====>    ]     | |
-| | USD 400 pendientes en 1 contrato | |
+| | $ 488.000  <ojo>                 | |
+| | Alquiler y expensas - vence 10 ene| |
+| | [Pagar] [Comprobante] [Contrato] | |
 | +----------------------------------+ |
-|                                      |
-|  (o)       (o)       (o)       (o)   |   <- accesos rápidos circulares
-| Contrato  Confirmar  Propiedad Invitar|
-|  nuevo     pagos      nueva           |
-|                                      |
-| Para hacer                      (3)  |
-| +----------------------------------+ |
-| |<ok> Confirmar comprobante        | |
-| |  Juan P. - Alquiler dic  $450.000| |
-| |  Propietario        [Revisar]    | |
-| +----------------------------------+ |
-| |<!> Pago atrasado: Av. Cabildo 12 | |
-| +----------------------------------+ |
-| |<llave> Reclamo nuevo: pérdida    | |
-| +----------------------------------+ |
-|                                      |
-| Mis contratos           Ver todos >  |
-| [tarjeta][tarjeta] -> carrusel       |
-|                                      |
-| Actividad reciente                   |
-|  Comprobante confirmado - ayer       |
+| [1 comprobante para confirmar      >]|
+| Donde alquilás                       |
+|  <tilde> Av. Cabildo 1234   $ 488.000|
+|          Al día - vence 10 ene       |
+| Las que alquilás a otros             |
+|  <octógono> Zeballos 580    $ 760.000|
+|          Deuda - 2 meses             |
+|  <triángulo> Mitre 245      $ 120.000|
+|          Atraso - venció 5 ene       |
+|  <reloj> San Martín 900     $ 410.000|
+|          En revisión                 |
+|  <punteado> Cochera Gorriti 77       |
+|          Libre                       |
+| Accesos rápidos [banners]            |
+| Últimas actividades     Ver todas >  |
 +--------------------------------------+
-| Inicio | Contratos | Pagos | Reclam. | Más |
+| <papiro> <llave> (EDIFICIO) <$> <menú>|
 ```
-Notas: la tarjeta resumen cambia de contenido según rol (cobros para propietario, próxima cuota para inquilino). Si hay varias monedas se muestran por separado, nunca sumadas. "Para hacer" ordena por urgencia/vencimiento. Estado vacío: ilustración simple + "Todo al día" + acceso a cargar contrato.
+Componentes:
+- Fila de propiedad: mínimo 64 px, toda tocable. Ícono de estado (24 px), dirección, estado en texto, dato clave, monto a la derecha. Nombre accesible: dirección, estado, meses y monto.
+- Tarjeta principal: botones de 60 px de alto; montos por moneda, nunca sumadas.
+- Barra: ver mapa-app.md sección 2.
+Más de cinco propiedades: "Ver todas". Sin propiedades: estado vacío con "Cargar propiedad" o "Aceptar invitación".
 
-## 2. Inicio - inquilino
-```
-| Hola, Juan            <campana 1>    |
-| +----------------------------------+ |
-| | Próxima cuota - vence 5 ene      | |
-| | $ 450.000     (Estimado)         | |
-| | Faltan 17 días   [Subir comprob.]| |
-| +----------------------------------+ |
-|  (o)        (o)        (o)      (o)  |
-| Subir     Cargar    Nuevo     Mi     |
-| comprob.  gasto     reclamo  contrato|
-| Para hacer                           |
-|  <i> Ajuste nuevo: +8,2% desde mar   |
-|  <clip> Expensas de dic sin cargar   |
-| Mis contratos / Actividad reciente   |
-```
-Usuario con dos roles: "Para hacer" mezcla ambos; cada ítem lleva etiqueta "Propietario" o "Inquilino" con ícono distinto al color.
+## 2. Propiedades - solo inquilino
+Misma barra y estructura, pestañas "Por pagar / Dólares" y lista sin títulos de grupo.
 
 ## 3. Detalle de contrato
 ```
@@ -152,7 +134,7 @@ Vacío: "Sin reclamos. Si algo se rompe, avisá desde acá" + botón "Nuevo recl
 ```
 Detalle del reclamo: línea de tiempo (Abierto > En curso > Resuelto > Cerrado), mensajes, adjuntos, bloque "Arreglo" (factura, monto, aprobar/ajustar) y bloque "Reembolso" con dos campos (Efectivo/transferencia | Crédito) que suman el total y aviso "El crédito se descuenta de la próxima cuota".
 
-## 7. Propiedades
+## 7. Administrar propiedades (desde Más, solo propietarios; nombre por confirmar)
 Lista: tarjetas con foto (o ícono del tipo), dirección, tipo, estado (Alquilada / Libre) y rol. Botón flotante "+".
 Alta/edición: Tipo (selector) > Dirección > Superficie > Descripción > "Datos de [tipo]" (campos dinámicos: departamento: ambientes, piso, ascensor; cochera: cubierta, moto; local: frente, vidriera, habilitación) > Fotos. Guardar. Los tipos son lista editable (gestores/administradores).
 
@@ -168,19 +150,16 @@ Alta/edición: Tipo (selector) > Dirección > Superficie > Descripción > "Datos
 ```
 Punto de color + negrita para no leídas. Engranaje -> Preferencias: lista de tipos con interruptor, agrupados por "Como inquilino" / "Como propietario" / "Ambos". Banner si falta instalar la app o dar permiso push.
 
-## 9. Perfil / Más
+## 9. Más
 ```
 | Más                                  |
-| (Avatar) Ana Gómez   ver perfil >    |
-| Contexto: Yo  [Cambiar v]            |
-| <casa> Propiedades                   |
-| <edificio> Organizaciones            |
-| <campana> Notificaciones             |
-| <luna> Apariencia (claro/oscuro/sis.)|
-| <ayuda> Ayuda y contacto             |
-| <candado> Privacidad y mis datos     |
-| <salir> Cerrar sesión                |
+| <edificio> Administrar propiedades > |   <- solo propietarios
+| <personas> Organizaciones          > |
+| <campana> Notificaciones           > |
+| (Avatar) Perfil                    > |
+| <ayuda> Ayuda                      > |
 ```
+Perfil incluye apariencia, privacidad y mis datos, y cerrar sesión.
 
 ## 10. Elementos transversales
 - Bottom sheets: selector de contrato, filtros, confirmaciones y acciones rápidas ("..."). Se cierran con arrastre, botón y Esc.
